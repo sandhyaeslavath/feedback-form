@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact / Feedback</title>
+  <style>
+    body{font-family: Arial, sans-serif; background:#f7f9fc; padding:24px}
+    .card{max-width:600px;margin:32px auto;background:#fff;padding:20px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    label{display:block;margin-top:12px}
+    input,textarea{width:100%;padding:8px;margin-top:6px;border:1px solid #d6dae3;border-radius:4px}
+    button{margin-top:12px;padding:10px 16px;border:none;border-radius:6px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Contact / Feedback</h2>
+    <form id="contactForm" action="#" method="post" onsubmit="handleSubmit(event)">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required></textarea>
+
+      <button type="submit">Send Feedback</button>
+    </form>
+
+    <div id="result" style="margin-top:12px;color:green;display:none"></div>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const message = document.getElementById('message').value;
+      // In a real app you'd POST to a server. For this static example we'll show a success message.
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('result').innerText = `Thanks ${name}! Your feedback has been recorded.`;
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>
